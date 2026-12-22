@@ -286,7 +286,7 @@
     ];
     $("#statStrip").innerHTML = s.map((x) => `<div class="s"><b>${x.n}</b><span>${x.l}</span></div>`).join("");
     $("#snapPill").textContent = `Snapshot ${META.generated || "Dec 22, 2026"}`;
-    $("#footSnap").textContent = `snapshot ${META.generated || "Dec 22, 2026"} · Health eCareers + USAJOBS · ${fmt(JOBS.length)} PA postings`;
+    $("#footSnap").textContent = `snapshot ${META.generated || "Dec 22, 2026"} · sources audited ${(META.audited || "").slice(0, 10)} · Health eCareers + USAJOBS · ${fmt(JOBS.length)} PA postings`;
     $("#navCount").textContent = fmt(JOBS.length);
   }
 
