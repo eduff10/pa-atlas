@@ -119,7 +119,7 @@
           <div class="job-title" title="${esc(displayTitle(j))}">${esc(displayTitle(j))}</div>
           <div class="job-emp" title="${esc(j.employer)}">${esc(j.employer || "Employer not listed")}</div>
         </div>
-        <div class="job-loc">${esc(locText(j))}<span>${esc(j.spec[0] || "")}</span></div>
+        <div class="job-loc" title="${esc(locText(j) + " · " + (j.spec[0] || ""))}">${esc(locText(j))}<span>${esc(j.spec[0] || "")}</span></div>
         <div class="job-pay ${j.pay ? "" : "none"}">${esc(j.pay || "Pay n/s")}</div>
         <div class="job-tags">${tagHtml}</div>
         <div class="job-act">
@@ -219,7 +219,7 @@
           <div class="job-title" title="${esc(displayTitle(j))}" style="cursor:pointer" data-open="${esc(id)}">${esc(displayTitle(j))}</div>
           <div class="job-emp">${esc(j.employer || "")}</div>
         </div>
-        <div class="job-loc">${esc(locText(j))}<span>${esc(j.spec[0] || "")}</span></div>
+        <div class="job-loc" title="${esc(locText(j) + " · " + (j.spec[0] || ""))}">${esc(locText(j))}<span>${esc(j.spec[0] || "")}</span></div>
         <select class="tr-status" data-id="${esc(id)}" data-st="${st}" aria-label="Application status">
           ${ST.map((s) => `<option value="${s}" ${s === st ? "selected" : ""}>${ST_LABEL[s]}</option>`).join("")}
         </select>
