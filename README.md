@@ -22,7 +22,7 @@ A job-search site for a new-grad physician assistant (Class of 2027, Midwestern 
 
 ## Design
 
-Built on the Quiet Kit: `tokens.css` (graphite & gold), `kit.css` (primitives), `shell.css` (app frame), plus `app.css` for job-specific pieces. Vanilla JS, no build step — open `index.html` through any static server.
+Built on the Quiet Kit: `tokens.css` (graphite & violet), `kit.css` (primitives), `shell.css` (app frame), plus `app.css` for job-specific pieces. Vanilla JS, no build step — open `index.html` through any static server.
 
 ## Local run
 

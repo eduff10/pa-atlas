@@ -1,6 +1,6 @@
 /* ═══════════════════════════════════════════════════════════════
    QUIET KIT — design tokens  (v1.0)
-   Material: "graphite & gold" — one accent, ink at alpha steps.
+   Material: "graphite & violet" — one accent, ink at alpha steps.
    RULES (enforced, not aspirational):
      1. One accent (--pick) on ≤3 things per screen.
      2. Everything else is the ink ramp or white/black alpha steps.
@@ -41,8 +41,8 @@
   --wash-3: rgba(255,255,255,.095);
 
   /* accent + semantics */
-  --pick:     #e8b14a;   --pick-rgb: 232, 177, 74;
-  --pick-ink: #14110a;
+  --pick:     #a78bfa;   --pick-rgb: 167, 139, 250;
+  --pick-ink: #0e0a1c;
   --up:       #3fcf8f;   --up-rgb: 63, 207, 143;
   --down:     #ff6b63;   --down-rgb: 255, 107, 99;
   --warn:     #f08c4b;   --warn-rgb: 240, 140, 75;
@@ -114,7 +114,7 @@
   --wash-2: rgba(20,20,22,.055);
   --wash-3: rgba(20,20,22,.085);
 
-  --pick:     #96610c;   --pick-rgb: 150, 97, 12;
+  --pick:     #6b4fd8;   --pick-rgb: 107, 79, 216;
   --pick-ink: #ffffff;
   --up:       #0d8057;   --up-rgb: 13, 128, 87;
   --down:     #c93a2e;   --down-rgb: 201, 58, 46;

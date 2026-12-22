@@ -225,7 +225,7 @@
   color: var(--ink-2); font-size: var(--text-xs);
 }
 .tr-status[data-st="applied"] { color: var(--info); }
-.tr-status[data-st="interview"] { color: var(--violet); }
+.tr-status[data-st="interview"] { color: var(--info); }
 .tr-status[data-st="offer"] { color: var(--up); }
 .tr-status[data-st="passed"] { color: var(--ink-4); }
 @media (max-width: 640px) {

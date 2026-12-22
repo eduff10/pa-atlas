@@ -2,7 +2,7 @@
 
 ## Design audit
 
-Built on the Quiet Kit (graphite & gold tokens, primitives, shell). Surface type: **Operate / Compare** — dense rows, filters, one accent with a budget.
+Built on the Quiet Kit (graphite & violet tokens — site override, primitives, shell). Surface type: **Operate / Compare** — dense rows, filters, one accent with a budget.
 
 ### Passed
 - **Contrast gate** (`scripts/contrast.py tokens.css`): **PASS** both themes. ink-4 = 5.19:1 (dark) / 4.95:1 (light); accent = 9.59:1 / 5.23:1; up/down/warn/info all ≥ 4.5:1. `ink-5` (3.9 / 2.6:1) is placeholder-only, never carries text.
@@ -10,7 +10,7 @@ Built on the Quiet Kit (graphite & gold tokens, primitives, shell). Surface type
 - **Truncation**: 4 truncated job titles in the first 40 rows — all carry `title` tooltips. Location cells also carry tooltips.
 - **Fold**: filters, result count, and the "PANCE timeline" action sit at y ≈ 108–300 (above the fold at 1440×900). Row click opens the detail sheet with the "Open original posting" action pinned to the bottom.
 - **States**: empty tracker state, no-results state with a Reset button, hover/focus-visible on rows and buttons, active nav, selected theme, saved/saved-tick states.
-- **Accent budget**: gold appears on active nav icon, saved bookmark, focus ring, primary "Save to tracker" action, one CTA in the rail — ≤ 3–4 per screen, everything else ink/alpha.
+- **Accent budget**: the violet accent appears on active nav icon, saved bookmark, focus ring, primary "Save to tracker" action, one CTA in the rail — ≤ 3–4 per screen, everything else ink/alpha.
 - **Slop diagnostic** (10 tells): **1 / 10** — only "Inter as default type" fires (paired with JetBrains Mono by kit rule). No gradients, feature tiles, accent rails, icon toppers, center stacks, or wrong-surface compositions.
 - **Smallest type**: 9px avatar initials, 10px env badge/nav labels, 10.5px tags, 11px eyebrows — kit spec; all at ink-3/ink-4 or better.
 
