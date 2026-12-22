@@ -31,6 +31,12 @@ Built on the Quiet Kit (graphite & gold tokens, primitives, shell). Surface type
 - No auto light/dark detection (defaults dark; `T` toggles, persisted).
 - 10 listings have no parseable state ("Location varies").
 
+## Map view (added 2026-12-22, second pass)
+- US choropleth, Albers equal-area; 51 state paths (50 states + DC) generated from Natural Earth 1:50m admin-1 (public domain), simplified with Douglas-Peucker; AK/HI insets placed bottom-left. No third-party map library, tiles or API — `data/us_map.json` is 50 KB.
+- Shading: `rgba(--pick-rgb, 0.14 + 0.56·√(n/max))`; zero states use the wash. Legend, hover tooltip (state · count · top 3 cities), state selection with top cities/specialties and "View all N jobs" deep-link into the Jobs view.
+- **Issues caught in the map audit:** AK/HI were initially projected off-canvas (box treated as x1/y1 instead of w/h) → fixed and verified by `getBBox` (AK 18–164 × 394–485 inside the 960×560 viewBox); NE labels collided (VT/NH/MA/RI/CT/NJ/DE/MD/DC cluster) → labels now only render for states with area ≥ 1700 px² or ≥ 30 postings; the map's JSON was cached stale → cache-busted.
+- **Verified:** 51 paths, 50 labels shown, hover tooltip returns "Texas · 88 open postings · Fort Worth 16, Austin 8, Longview 7", click selects and shows detail, Neurology filter → 21 postings / 14 states, mobile 390px `scrollWidth === 390`, light theme checked.
+
 ## Source audit (2026-12-22, ~04:20–04:26 UTC)
 
 Method: HTTP GET every listing URL (12 concurrent, browser UA). Health eCareers: HTTP 200 + page shows an apply action and no "no longer / expired / closed" markers. USAJOBS: parse the posted open-date window and compare the end date with 2026-12-22.

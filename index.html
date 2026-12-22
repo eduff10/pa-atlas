@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="kit.css">
 <link rel="stylesheet" href="shell.css">
-<link rel="stylesheet" href="app.css?v=2">
+<link rel="stylesheet" href="app.css?v=3">
 </head>
 <body>
 <div class="shell">
@@ -42,6 +42,10 @@
         <a class="nav-item" href="#jobs" data-nav="jobs" data-active="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
           Jobs <span class="badge-count" id="navCount">—</span>
+        </a>
+        <a class="nav-item" href="#map" data-nav="map">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg>
+          Map
         </a>
         <a class="nav-item" href="#places" data-nav="places">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>
@@ -107,6 +111,14 @@
       </div>
     </header>
 
+    <nav class="mnav" aria-label="Sections">
+      <a href="#jobs" data-nav="jobs">Jobs</a>
+      <a href="#map" data-nav="map">Map</a>
+      <a href="#places" data-nav="places">Places</a>
+      <a href="#timeline" data-nav="timeline">Timeline</a>
+      <a href="#tracker" data-nav="tracker">Tracker</a>
+    </nav>
+
     <main class="content">
       <div class="content-inner">
 
@@ -156,6 +168,66 @@
             <div class="panel-foot" id="jobFoot" style="justify-content:center">
               <button class="btn btn-sm" id="moreBtn" style="display:none">Show more</button>
             </div>
+          </div>
+        </section>
+
+        <!-- ════════════ VIEW: MAP ════════════ -->
+        <section class="view" id="view-map">
+          <div class="page-head">
+            <div>
+              <h1 class="page-title">Where the opportunities are</h1>
+              <p class="page-sub">Every open PA posting in the current filter, shaded by state. Click a state to see its cities and jump into the listings.</p>
+            </div>
+            <div class="page-actions">
+              <a class="btn" href="#jobs">Open job list</a>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="filters">
+              <span class="select-wrap"><select id="mSpec" aria-label="Specialty"><option value="">All specialties</option></select></span>
+              <span class="select-wrap"><select id="mSrc" aria-label="Source">
+                <option value="">Both sources</option>
+                <option value="Health eCareers">Health eCareers</option>
+                <option value="USAJOBS">USAJOBS (federal)</option>
+              </select></span>
+              <label class="toggle" title="Hide postings whose title says 'Experience Required'">
+                <input type="checkbox" id="mHideExp">
+                <span class="sw"></span> Hide “experience required”
+              </label>
+              <span class="results-line" style="padding:0 4px 0 8px;margin-left:auto"><span id="mapCount">Loading…</span></span>
+            </div>
+          </div>
+
+          <div class="grid main-cols section-gap">
+            <section class="panel">
+              <header class="panel-head">
+                <h2 class="panel-title">Postings by state</h2>
+                <span class="eyebrow" style="margin-left:auto" id="mapLegendNote"></span>
+              </header>
+              <div class="map-wrap">
+                <svg id="usMap" viewBox="0 0 960 560" role="img" aria-label="Map of open physician assistant postings by US state"></svg>
+              </div>
+              <div class="map-legend" id="mapLegend"></div>
+            </section>
+
+            <aside class="stack">
+              <section class="panel">
+                <header class="panel-head">
+                  <h2 class="panel-title" id="mapDetailTitle">Selected state</h2>
+                  <span class="eyebrow" style="margin-left:auto" id="mapDetailCount"></span>
+                </header>
+                <div class="panel-body" id="mapDetailBody"></div>
+              </section>
+
+              <section class="panel">
+                <header class="panel-head">
+                  <h2 class="panel-title">Top states</h2>
+                  <span class="eyebrow" style="margin-left:auto">click to select</span>
+                </header>
+                <div class="panel-body" id="mapStateList" style="padding-top:8px"></div>
+              </section>
+            </aside>
           </div>
         </section>
 
@@ -344,6 +416,6 @@
   <div class="sheet-actions" id="sheetActions"></div>
 </aside>
 
-<script src="app.js?v=2"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>

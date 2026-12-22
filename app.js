@@ -13,6 +13,8 @@
   let BY_ID = new Map();
   let saved = {};      // id -> { status, at }
   let checklist = {};  // key -> true
+  let MAP = null;
+  const mapState = { spec: "", src: "", hideExp: false, sel: null };
 
   const state = { q: "", state: "", spec: "", src: "", hideExp: false, sort: "rel", limit: 40, view: "jobs" };
   const SAVED_KEY = "pa-atlas-saved-v1";
@@ -291,7 +293,7 @@
   }
 
   /* ── routing ─────────────────────────────────────────────── */
-  const VIEWS = { jobs: "Jobs", places: "Places", timeline: "Timeline", tracker: "Tracker" };
+  const VIEWS = { jobs: "Jobs", map: "Map", places: "Places", timeline: "Timeline", tracker: "Tracker" };
   function showView(name) {
     if (!VIEWS[name]) name = "jobs";
     state.view = name;
@@ -303,9 +305,188 @@
     if (location.hash !== "#" + name) history.replaceState(null, "", "#" + name);
     if (name === "tracker") renderTracker();
     if (name === "places") renderPlaces();
+    if (name === "map") renderMap();
     hideMobileNav();
   }
   function hideMobileNav() {}
+
+
+  /* ── map view ────────────────────────────────────────────── */
+  function mapTip() {
+    let t = $("#mapTip");
+    if (!t) { t = document.createElement("div"); t.id = "mapTip"; t.className = "map-tip"; document.body.appendChild(t); }
+    return t;
+  }
+  function mapJobs() {
+    const q = state.q.trim().toLowerCase();
+    return JOBS.filter((j) => {
+      if (mapState.spec && !j.spec.includes(mapState.spec)) return false;
+      if (mapState.src && j.src !== mapState.src) return false;
+      if (mapState.hideExp && j.newGrad === "no") return false;
+      if (q) {
+        const hay = (j.title + " " + j.employer + " " + j.city + " " + j.stateName + " " + j.spec.join(" ")).toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+  }
+  function stateStats(list, ab) {
+    const arr = list.filter((j) => j.state === ab);
+    const cities = {}; const specs = {};
+    arr.forEach((j) => {
+      const c = j.city && j.city.length <= 28 && !/\./.test(j.city) ? j.city : null;
+      if (c) cities[c] = (cities[c] || 0) + 1;
+      j.spec.forEach((s) => (specs[s] = (specs[s] || 0) + 1));
+    });
+    return { n: arr.length,
+      cities: Object.entries(cities).sort((a, b) => b[1] - a[1]).slice(0, 5),
+      specs: Object.entries(specs).sort((a, b) => b[1] - a[1]).slice(0, 4) };
+  }
+  function mapAbbrName(ab) { const s = (MAP.states || []).find((x) => x.ab === ab); return s ? s.name : ab; }
+
+  function initMap() {
+    const svg = $("#usMap");
+    if (!svg || !MAP) return;
+    const NS = "http://www.w3.org/2000/svg";
+    svg.innerHTML = "";
+    for (const s of MAP.states) {
+      const el = document.createElementNS(NS, "path");
+      el.setAttribute("d", s.d); el.setAttribute("class", "map-state"); el.dataset.ab = s.ab;
+      el.setAttribute("aria-label", s.name);
+      el.addEventListener("mouseenter", (ev) => mapHover(s.ab, ev));
+      el.addEventListener("mousemove", (ev) => positionMapTip(ev));
+      el.addEventListener("mouseleave", hideMapTip);
+      el.addEventListener("click", () => selectState(s.ab));
+      svg.appendChild(el);
+    }
+    for (const s of MAP.states) {
+      const t = document.createElementNS(NS, "text");
+      t.setAttribute("x", s.cx); t.setAttribute("y", s.cy); t.setAttribute("class", "map-label");
+      t.dataset.ab = s.ab; t.textContent = s.ab; svg.appendChild(t);
+    }
+    const counts = {};
+    JOBS.forEach((j) => j.spec.forEach((s) => (counts[s] = (counts[s] || 0) + 1)));
+    const specs = Object.entries(counts).filter(([n]) => n !== "General").sort((a, b) => b[1] - a[1]);
+    const sel = $("#mSpec");
+    if (sel && !sel.dataset.filled) {
+      sel.insertAdjacentHTML("beforeend", specs.map(([n, c]) => `<option value="${esc(n)}">${esc(n)} (${c})</option>`).join(""));
+      sel.dataset.filled = "1";
+    }
+    $("#mSpec").addEventListener("change", (e) => { mapState.spec = e.target.value; renderMap(); });
+    $("#mSrc").addEventListener("change", (e) => { mapState.src = e.target.value; renderMap(); });
+    $("#mHideExp").addEventListener("change", (e) => { mapState.hideExp = e.target.checked; renderMap(); });
+    $("#mapStateList").addEventListener("click", (e) => {
+      const row = e.target.closest(".map-state-row"); if (row) selectState(row.dataset.ab);
+    });
+    $("#mapStateList").addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        const row = e.target.closest(".map-state-row");
+        if (row) { e.preventDefault(); selectState(row.dataset.ab); }
+      }
+    });
+  }
+
+  function renderMap() {
+    if (!MAP) return;
+    const list = mapJobs();
+    const counts = {}; let total = 0, max = 0, maxAb = null;
+    for (const j of list) {
+      if (!j.state) continue;
+      counts[j.state] = (counts[j.state] || 0) + 1; total++;
+      if (counts[j.state] > max) { max = counts[j.state]; maxAb = j.state; }
+    }
+    $$("#usMap .map-state").forEach((el) => {
+      const ab = el.dataset.ab; const n = counts[ab] || 0;
+      el.style.fill = n === 0 ? "var(--wash)" : `rgba(var(--pick-rgb), ${(0.14 + 0.56 * Math.sqrt(n / max)).toFixed(3)})`;
+      el.classList.toggle("sel", mapState.sel === ab);
+    });
+    $$("#usMap .map-label").forEach((t) => {
+      const n = counts[t.dataset.ab] || 0;
+      const sm = (MAP.states || []).find((x) => x.ab === t.dataset.ab) || { a: 0 };
+      t.style.display = (n > 0 && (sm.a >= 1700 || n >= 30)) ? "" : "none";
+      t.style.fillOpacity = (0.5 + 0.4 * Math.sqrt(n / Math.max(1, max))).toFixed(2);
+    });
+
+    $("#mapCount").innerHTML = `<b>${fmt(total)}</b> postings · <b>${Object.keys(counts).length}</b> states`;
+    $("#mapLegendNote").textContent = maxAb ? `darkest = ${fmt(max)} · ${mapAbbrName(maxAb)}` : "no postings";
+
+    const s1 = (0.14 + 0.56 * Math.sqrt(0.15)).toFixed(2);
+    const s2 = (0.14 + 0.56 * Math.sqrt(0.45)).toFixed(2);
+    const s3 = (0.14 + 0.56 * Math.sqrt(0.8)).toFixed(2);
+    $("#mapLegend").innerHTML =
+      `<span class="grp"><span class="sw" style="background:var(--wash)"></span>0</span>` +
+      `<span class="grp">few <span class="sw" style="background:rgba(var(--pick-rgb),${s1})"></span>` +
+      `<span class="sw" style="background:rgba(var(--pick-rgb),${s2})"></span>` +
+      `<span class="sw" style="background:rgba(var(--pick-rgb),${s3})"></span> many</span>`;
+
+    const rows = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 9);
+    $("#mapStateList").innerHTML = rows.length ? rows.map(([ab, n]) => {
+      const w = Math.max(8, Math.round((100 * n) / max));
+      return `<div class="map-state-row" data-ab="${esc(ab)}" data-sel="${mapState.sel === ab}" role="button" tabindex="0" aria-label="${esc(mapAbbrName(ab))}: ${n} open postings">
+        <div><div class="ms-name"><b>${esc(mapAbbrName(ab))}</b></div><span class="meter"><i style="width:${w}%"></i></span></div>
+        <span class="state-n">${fmt(n)}</span>
+      </div>`;
+    }).join("") : `<div class="empty-panel">No postings match these filters.</div>`;
+
+    if (mapState.sel) renderMapDetail(list);
+    else {
+      $("#mapDetailTitle").textContent = "Selected state";
+      $("#mapDetailCount").textContent = "";
+      $("#mapDetailBody").innerHTML = `<p style="font-size:12.5px;line-height:1.55;color:var(--ink-3)">Click a state on the map — or pick one from the list — to see its cities and specialties, then jump into the postings.</p>`;
+    }
+  }
+
+  function renderMapDetail(list) {
+    const ab = mapState.sel;
+    const st = stateStats(list, ab);
+    $("#mapDetailTitle").textContent = mapAbbrName(ab);
+    $("#mapDetailCount").textContent = `${fmt(st.n)} open`;
+    if (!st.n) {
+      $("#mapDetailBody").innerHTML = `<p style="font-size:12.5px;color:var(--ink-3)">No openings in ${esc(mapAbbrName(ab))} under these filters.</p>`;
+      return;
+    }
+    const cityHtml = st.cities.length
+      ? `<div class="city-mini">${st.cities.map(([c, n]) => `<button class="cm-row" data-city="${esc(c)}" data-ab="${esc(ab)}"><b>${esc(c)}</b><span class="cm-n">${fmt(n)}</span></button>`).join("")}</div>`
+      : `<div class="faint" style="font-size:12px">No city-level detail in these postings.</div>`;
+    $("#mapDetailBody").innerHTML = `
+      <div class="eyebrow" style="margin-bottom:4px">Top cities</div>
+      ${cityHtml}
+      <div class="eyebrow" style="margin:14px 0 6px">Top specialties</div>
+      <div class="row" style="flex-wrap:wrap;gap:5px">${st.specs.map(([s]) => `<span class="tag">${esc(s)}</span>`).join("")}</div>
+      <div class="row" style="margin-top:14px">
+        <button class="btn btn-sm btn-primary" id="mapOpenJobs">View all ${fmt(st.n)} jobs in ${esc(ab)} →</button>
+      </div>`;
+    const open = $("#mapOpenJobs");
+    if (open) open.addEventListener("click", () => { resetFilters(); state.state = ab; $("#fState").value = ab; showView("jobs"); renderJobs(); });
+    $$("#mapDetailBody .cm-row").forEach((b) => b.addEventListener("click", () => {
+      resetFilters(); state.state = b.dataset.ab; state.q = b.dataset.city;
+      $("#fState").value = state.state; $("#q").value = state.q;
+      showView("jobs"); renderJobs();
+    }));
+  }
+
+  function selectState(ab) { mapState.sel = ab; renderMap(); }
+
+  function mapHover(ab, ev) {
+    const list = mapJobs();
+    const st = stateStats(list, ab);
+    const t = mapTip();
+    const cities = st.cities.slice(0, 3).map(([c, n]) => `<div class="mt-row"><span>${esc(c)}</span><span>${fmt(n)}</span></div>`).join("");
+    t.innerHTML = `<div class="mt-h">${esc(mapAbbrName(ab))}</div>
+      <div class="mt-c">${fmt(st.n)} open posting${st.n === 1 ? "" : "s"}</div>
+      ${cities || `<div class="mt-row"><span>No city detail</span></div>`}
+      <div class="mt-note">Click to select this state</div>`;
+    t.dataset.on = "true";
+    positionMapTip(ev);
+  }
+  function positionMapTip(ev) {
+    const t = mapTip(); const pad = 14; const w = t.offsetWidth, h = t.offsetHeight;
+    let x = ev.clientX + pad, y = ev.clientY + pad;
+    if (x + w > innerWidth - 8) x = ev.clientX - w - pad;
+    if (y + h > innerHeight - 8) y = ev.clientY - h - pad;
+    t.style.left = Math.max(8, x) + "px"; t.style.top = Math.max(8, y) + "px";
+  }
+  function hideMapTip() { mapTip().dataset.on = "false"; }
 
   /* ── boot ────────────────────────────────────────────────── */
   async function boot() {
@@ -319,9 +500,10 @@
     updateNavBadges();
 
     try {
-      const [jobsRes, metaRes] = await Promise.all([fetch("data/jobs.json"), fetch("data/meta.json")]);
+      const [jobsRes, metaRes, mapRes] = await Promise.all([fetch("data/jobs.json"), fetch("data/meta.json"), fetch("data/us_map.json?v=2")]);
       JOBS = await jobsRes.json();
       META = await metaRes.json();
+      MAP = await mapRes.json();
     } catch (e) {
       $("#resCount").textContent = "Could not load data/jobs.json — open the site through its server, not a local file.";
       return;
@@ -330,6 +512,7 @@
 
     renderStats();
     renderJobs();
+    initMap();
 
     // filter wiring
     $("#q").addEventListener("input", (e) => { state.q = e.target.value; renderJobs(); });
