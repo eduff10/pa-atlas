@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PA Atlas — new-grad PA jobs</title>
+<meta name="description" content="New-grad physician assistant job search: live PA listings by city, PANCE → licensure timeline, and an application tracker.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;550;600;650&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="kit.css">
+<link rel="stylesheet" href="shell.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="shell">
+
+  <!-- ══════════ SIDEBAR ══════════ -->
+  <aside class="side">
+    <div class="brand">
+      <svg class="app-mark" viewBox="0 0 24 24" fill="none" aria-hidden>
+        <rect x="1.5" y="1.5" width="21" height="21" rx="6" stroke="currentColor" stroke-opacity=".28"/>
+        <circle cx="12" cy="12" r="6.2" stroke="currentColor" stroke-width="1.4" stroke-opacity=".55"/>
+        <path d="M15.4 8.6 13 13l-4.4 2.4L11 11z" fill="currentColor"/>
+      </svg>
+      <span class="brand-name">PA Atlas</span>
+      <span class="brand-env">2027</span>
+    </div>
+
+    <div class="ws-switch" style="cursor:default">
+      <span class="monogram" style="--h:212; --sz:22px; width:22px; height:22px; font-size:9px">PA</span>
+      <span class="grow">
+        <span class="ws-name">Class of 2027</span>
+        <span class="ws-sub">Midwestern · Downers Grove</span>
+      </span>
+    </div>
+
+    <nav class="nav" aria-label="Main">
+      <div class="nav-group">
+        <div class="nav-label">Search</div>
+        <a class="nav-item" href="#jobs" data-nav="jobs" data-active="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+          Jobs <span class="badge-count" id="navCount">—</span>
+        </a>
+        <a class="nav-item" href="#places" data-nav="places">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>
+          Places
+        </a>
+      </div>
+      <div class="nav-group">
+        <div class="nav-label">Your search</div>
+        <a class="nav-item" href="#timeline" data-nav="timeline">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M7 3v4M17 3v4"/></svg>
+          Timeline
+        </a>
+        <a class="nav-item" href="#tracker" data-nav="tracker">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg>
+          Tracker <span class="badge-count" id="navSaved" style="display:none"></span>
+        </a>
+      </div>
+      <div class="nav-spacer"></div>
+      <div class="nav-group" style="margin-top:0">
+        <div class="callout" style="padding:9px 10px">
+          <div>
+            <b>Heads-up:</b> these are live postings as of Dec 22, 2026 — most are for immediate starts. Re-run the search closer to spring 2027 for new-grad roles.
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <div class="side-foot">
+      <button class="btn btn-ghost btn-sm" id="themeBtn" style="justify-content:flex-start">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        Toggle theme <span class="kbd" style="margin-left:auto">T</span>
+      </button>
+      <div class="user-row">
+        <span class="avatar" style="--h:210">PA</span>
+        <span class="grow">
+          <span class="user-name" style="display:block">Class of '27</span>
+          <span class="user-role" style="display:block">Graduating Aug 2027</span>
+        </span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ══════════ MAIN ══════════ -->
+  <div class="main">
+    <header class="topbar">
+      <div class="row mobile-only">
+        <svg class="app-mark" viewBox="0 0 24 24" fill="none" aria-hidden><rect x="1.5" y="1.5" width="21" height="21" rx="6" stroke="currentColor" stroke-opacity=".28"/><circle cx="12" cy="12" r="6.2" stroke="currentColor" stroke-width="1.4" stroke-opacity=".55"/><path d="M15.4 8.6 13 13l-4.4 2.4L11 11z" fill="currentColor"/></svg>
+        <span class="brand-name">PA Atlas</span>
+      </div>
+      <nav class="crumbs hide-sm" aria-label="Breadcrumb">
+        <b>PA Atlas</b>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+        <span id="crumb">Jobs</span>
+      </nav>
+      <div class="topbar-right">
+        <button class="search-btn" id="topSearch" aria-label="Search jobs">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+          <span>Search jobs, cities, employers…</span>
+          <span class="kbd">/</span>
+        </button>
+        <span class="live-pill hide-sm"><span class="dot"></span><span id="snapPill">Snapshot</span></span>
+        <span class="avatar" style="--h:210">PA</span>
+      </div>
+    </header>
+
+    <main class="content">
+      <div class="content-inner">
+
+        <!-- ════════════ VIEW: JOBS ════════════ -->
+        <section class="view" data-view="on" id="view-jobs">
+          <div class="page-head">
+            <div>
+              <h1 class="page-title">Find your first PA job</h1>
+              <p class="page-sub">Live physician assistant postings from two public sources, ranked for a new grad. Filter by city, specialty, and the things that matter in a first offer.</p>
+            </div>
+            <div class="page-actions">
+              <a class="btn" href="#timeline">PANCE timeline</a>
+            </div>
+          </div>
+
+          <div class="stat-strip" id="statStrip"></div>
+
+          <div class="panel">
+            <div class="filters">
+              <div class="filter-search">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+                <input class="input" id="q" type="search" placeholder="Title, employer, city…" aria-label="Search jobs">
+              </div>
+              <span class="select-wrap"><select id="fState" aria-label="State"><option value="">All states</option></select></span>
+              <span class="select-wrap"><select id="fSpec" aria-label="Specialty"><option value="">All specialties</option></select></span>
+              <span class="select-wrap"><select id="fSrc" aria-label="Source">
+                <option value="">Both sources</option>
+                <option value="Health eCareers">Health eCareers</option>
+                <option value="USAJOBS">USAJOBS (federal)</option>
+              </select></span>
+              <label class="toggle" title="Hide postings whose title says 'Experience Required'">
+                <input type="checkbox" id="fHideExp">
+                <span class="sw"></span> Hide “experience required”
+              </label>
+              <span class="select-wrap"><select id="fSort" aria-label="Sort">
+                <option value="rel">Best match</option>
+                <option value="pay">Pay: high → low</option>
+                <option value="az">A → Z</option>
+              </select></span>
+              <button class="btn btn-sm btn-ghost" id="clearFilters">Reset</button>
+            </div>
+            <div class="results-line">
+              <span id="resCount">Loading…</span>
+              <span class="src-pill" id="srcPill"></span>
+            </div>
+            <div class="job-list" id="jobList"></div>
+            <div class="panel-foot" id="jobFoot" style="justify-content:center">
+              <button class="btn btn-sm" id="moreBtn" style="display:none">Show more</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ════════════ VIEW: PLACES ════════════ -->
+        <section class="view" id="view-places">
+          <div class="page-head">
+            <div>
+              <h1 class="page-title">Places</h1>
+              <p class="page-sub">Where the openings are right now — plus the licensing link you'll need once you pick a state. Click a city to filter the job list.</p>
+            </div>
+          </div>
+
+          <div class="panel section-gap">
+            <header class="panel-head">
+              <h2 class="panel-title">Cities with the most openings</h2>
+              <span class="eyebrow" style="margin-left:auto" id="cityNote"></span>
+            </header>
+            <div class="panel-body">
+              <div class="city-grid" id="cityGrid"></div>
+            </div>
+          </div>
+
+          <div class="grid main-cols section-gap">
+            <section class="panel">
+              <header class="panel-head">
+                <h2 class="panel-title">Openings by state</h2>
+                <span class="eyebrow" style="margin-left:auto">top 24</span>
+              </header>
+              <div class="state-list" id="stateList"></div>
+              <div class="panel-foot">Counts = live postings in the Dec 22, 2026 snapshot.</div>
+            </section>
+
+            <aside class="stack">
+              <section class="panel">
+                <header class="panel-head"><h2 class="panel-title">Licensing, in one breath</h2></header>
+                <div class="panel-body stack" style="gap:10px">
+                  <p style="font-size:12.5px;line-height:1.55;color:var(--ink-2)">Every state requires (1) graduation from an accredited PA program and (2) passing the PANCE before you're licensed. Some states also require NCCPA certification at renewal; a few issue a license while certification is pending — check the state board.</p>
+                  <p style="font-size:12.5px;line-height:1.55;color:var(--ink-3)">New grads typically: pass PANCE → apply for state license → apply for NPI → apply for DEA (if prescribing). License processing time varies by state — start the application the day you pass.</p>
+                  <div class="row" style="gap:10px;flex-wrap:wrap">
+                    <a class="btn btn-sm" href="https://www.aapa.org/advocacy-central/state-advocacy/state-licensing/" target="_blank" rel="noopener">AAPA state licensing →</a>
+                    <a class="btn btn-sm btn-ghost" href="https://www.nccpa.net/become-certified/" target="_blank" rel="noopener">NCCPA →</a>
+                  </div>
+                </div>
+              </section>
+            </aside>
+          </div>
+        </section>
+
+        <!-- ════════════ VIEW: TIMELINE ════════════ -->
+        <section class="view" id="view-timeline">
+          <div class="page-head">
+            <div>
+              <h1 class="page-title">From graduation to first shift</h1>
+              <p class="page-sub">Dates for a Midwestern University (Downers Grove) PA student finishing in 2027 — with the PANCE and licensure steps that decide when you can actually start.</p>
+            </div>
+          </div>
+
+          <div class="grid main-cols section-gap">
+            <section class="panel">
+              <header class="panel-head">
+                <h2 class="panel-title">Timeline</h2>
+                <span class="eyebrow" style="margin-left:auto">estimated · verify with your program</span>
+              </header>
+              <div class="panel-body">
+                <div class="tl">
+                  <div class="tl-item" data-state="now">
+                    <div class="tl-date">Now — Dec 2026 → Feb 2027</div>
+                    <div class="tl-title">Build the target list, start talking</div>
+                    <div class="tl-body">Pick 5–8 metro areas and 2–3 specialties. Start informational calls (program alumni, preceptors, society chapters). You can interview and even accept an offer before graduation — most new-grad offers are <em>contingent on PANCE and licensure</em>.</div>
+                  </div>
+                  <div class="tl-item">
+                    <div class="tl-date">~ Late Feb 2027</div>
+                    <div class="tl-title">PANCE application window opens</div>
+                    <div class="tl-body">NCCPA accepts applications up to <b>180 days before your program completion date</b>. Submit the application as soon as it opens and pick a test date — the earliest you can sit is <b>7 days after program completion</b>. <a href="https://www.nccpa.net/become-certified/" target="_blank" rel="noopener">NCCPA rules →</a></div>
+                  </div>
+                  <div class="tl-item">
+                    <div class="tl-date">Mar → Jun 2027</div>
+                    <div class="tl-title">Interview &amp; offer season</div>
+                    <div class="tl-body">Most new-grad PA offers get signed in this window. Ask about: structured onboarding, who your supervising physician is day one, offer letter contingencies (PANCE/license), sign-on, relocation, loan repayment, noncompete.</div>
+                  </div>
+                  <div class="tl-item">
+                    <div class="tl-date">Late Aug 2027</div>
+                    <div class="tl-title">Graduation — Midwestern University, Downers Grove</div>
+                    <div class="tl-body">Class of 2026 completed degrees Aug 26 and walked Aug 27; the 2027 date is <b>expected late August 2027</b> (the 2027–28 PA commencement date is TBA). <a href="https://catalog.il.midwestern.edu/physician-assistant-program-calendar" target="_blank" rel="noopener">Midwestern PA calendar →</a></div>
+                  </div>
+                  <div class="tl-item">
+                    <div class="tl-date">+7 days → Sep 2027</div>
+                    <div class="tl-title">Sit the PANCE</div>
+                    <div class="tl-body">You get a 180-day testing window from the start date in your acknowledgment email. Scores post to your NCCPA record <b>~2 weeks</b> after the test. Can retake after 90 days (max 3 times a year) — most people pass first time (national first-time rate ~91–92%).</div>
+                  </div>
+                  <div class="tl-item">
+                    <div class="tl-date">Sep → Oct 2027</div>
+                    <div class="tl-title">State license, NPI, DEA</div>
+                    <div class="tl-body">The day you pass: apply for your state PA license. All states require graduation + PANCE. Then NPI (free, ~15 min) and DEA if you'll prescribe controlled substances. Processing time varies by state — this is usually the last gate before your start date.</div>
+                  </div>
+                  <div class="tl-item">
+                    <div class="tl-date">Oct → Nov 2027</div>
+                    <div class="tl-title">First shift</div>
+                    <div class="tl-body">Realistic start for a class of 2027 graduate. Employers know the drill — they hold offers open until PANCE results and license numbers come through.</div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <aside class="stack">
+              <section class="panel">
+                <header class="panel-head"><h2 class="panel-title">Checklist</h2><span class="eyebrow" style="margin-left:auto">saved on this device</span></header>
+                <div class="panel-body" style="padding-top:6px">
+                  <div class="check-list" id="checkList"></div>
+                </div>
+              </section>
+
+              <section class="panel">
+                <header class="panel-head"><h2 class="panel-title">What to look for in a first job</h2></header>
+                <div class="panel-body stack" style="gap:8px">
+                  <div class="callout"><div><b>Onboarding.</b> A named supervising physician, a ramp-up period (6–12 months), and regular check-ins — ask how many new grads they've hired before.</div></div>
+                  <div class="callout"><div><b>Offer contingencies.</b> Confirm the offer is contingent on PANCE pass + state license, and what happens if results are delayed.</div></div>
+                  <div class="callout"><div><b>Money.</b> Sign-on, relocation, and loan repayment are common in PA recruiting — 10–20% of base is a normal ask for the bundle.</div></div>
+                  <div class="callout"><div><b>Noncompete.</b> Read the radius and duration; some states restrict them. Ask for it in writing before you accept.</div></div>
+                </div>
+              </section>
+
+              <section class="panel">
+                <header class="panel-head"><h2 class="panel-title">Sources &amp; method</h2></header>
+                <div class="panel-body stack" style="gap:8px">
+                  <p style="font-size:12px;line-height:1.55;color:var(--ink-3)">Listings are scraped live from <a href="https://www.healthecareers.com/jobs/physician-assistant-pa" target="_blank" rel="noopener" style="text-decoration:underline;text-decoration-color:var(--line-3)">Health eCareers</a> (public PA job board) and <a href="https://www.usajobs.gov/search?keyword=physician%20assistant" target="_blank" rel="noopener" style="text-decoration:underline;text-decoration-color:var(--line-3)">USAJOBS</a> (federal: VA, IHS, military). Every card links to the original posting. Snapshot date: Dec 22, 2026.</p>
+                  <p style="font-size:12px;line-height:1.55;color:var(--ink-3)">Timeline dates: Midwestern University Downers Grove PA program calendar and NCCPA PANCE policy.</p>
+                </div>
+              </section>
+            </aside>
+          </div>
+        </section>
+
+        <!-- ════════════ VIEW: TRACKER ════════════ -->
+        <section class="view" id="view-tracker">
+          <div class="page-head">
+            <div>
+              <h1 class="page-title">Your tracker</h1>
+              <p class="page-sub">Jobs you save from the list show up here. Change status as you apply, interview, and get offers. Saved on this device only.</p>
+            </div>
+            <div class="page-actions">
+              <a class="btn" href="#jobs">Browse jobs</a>
+            </div>
+          </div>
+          <div class="panel section-gap">
+            <div class="job-list" id="trackerList"></div>
+            <div id="trackerEmpty" class="empty" style="display:none">
+              <svg width="56" height="36" viewBox="0 0 56 36" aria-hidden>
+                <rect x="0" y="22" width="5" height="14" rx="1.5" fill="var(--wash-3)"/>
+                <rect x="8" y="12" width="5" height="24" rx="1.5" fill="var(--wash-3)"/>
+                <rect x="16" y="26" width="5" height="10" rx="1.5" fill="var(--wash-3)"/>
+                <rect x="24" y="18" width="5" height="18" rx="1.5" fill="var(--wash-3)"/>
+                <rect x="32" y="8" width="5" height="28" rx="1.5" fill="var(--pick)"/>
+                <rect x="40" y="20" width="5" height="16" rx="1.5" fill="var(--wash-3)"/>
+                <rect x="48" y="14" width="5" height="22" rx="1.5" fill="var(--wash-3)"/>
+              </svg>
+              <div class="empty-title">Nothing saved yet</div>
+              <p class="empty-body">Bookmark a job with the star button and it lands here. You can mark it applied, interviewing, or offer.</p>
+              <a class="btn btn-sm" href="#jobs">Browse jobs</a>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    <footer class="foot-hints">
+      <span class="kbd-hint"><kbd class="kbd">/</kbd> search</span>
+      <span class="kbd-hint"><kbd class="kbd">T</kbd> theme</span>
+      <span class="kbd-hint"><kbd class="kbd">Esc</kbd> close</span>
+      <span class="right mono" id="footSnap">snapshot</span>
+    </footer>
+  </div>
+</div>
+
+<!-- ══════════ JOB DETAIL SHEET ══════════ -->
+<div class="sheet-scrim" id="scrim"></div>
+<aside class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Job details" data-open="false">
+  <div class="sheet-head">
+    <button class="btn btn-icon btn-ghost btn-sm" id="sheetClose" aria-label="Close">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+    <span class="eyebrow" style="margin-left:auto" id="sheetSrc"></span>
+  </div>
+  <div class="sheet-body" id="sheetBody"></div>
+  <div class="sheet-actions" id="sheetActions"></div>
+</aside>
+
+<script src="app.js"></script>
+</body>
+</html>

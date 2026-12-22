@@ -1,0 +1,130 @@
+/* ═══════════════════════════════════════════════════════════════
+   QUIET KIT — design tokens  (v1.0)
+   Material: "graphite & gold" — one accent, ink at alpha steps.
+   RULES (enforced, not aspirational):
+     1. One accent (--pick) on ≤3 things per screen.
+     2. Everything else is the ink ramp or white/black alpha steps.
+     3. Components read token NAMES, never raw values.
+     4. Accent is for selection, focus, and the single primary action.
+     5. ink-4 is the dimmest text allowed for anything legible.
+        ink-5 is for placeholders / disabled / decorative only.
+   Theme switch: set data-theme="dark" or data-theme="light" on <html>.
+   ═══════════════════════════════════════════════════════════════ */
+
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* surfaces (graphite) */
+  --bg:        #0a0b0c;
+  --surface:   #0f1012;
+  --surface-2: #141619;
+  --surface-3: #191c20;
+  --board:     #111315;
+  --raised:    #171a1e;
+  --overlay:   #1c2026;
+
+  /* ink ramp */
+  --ink:   #f2f4f6;   /* 16.9:1 on board  — headings, primary text */
+  --ink-2: #c7ccd2;   /* 11.5:1 — body, secondary */
+  --ink-3: #9aa3ad;   /*  7.3:1 — meta, captions */
+  --ink-4: #7f8894;   /*  5.2:1 — quietest legible label */
+  --ink-5: #6b7480;   /*  3.9:1 — placeholder / disabled only */
+  --on-ink:#0a0b0c;
+
+  /* lines & washes (alpha steps) */
+  --line:   rgba(255,255,255,.08);
+  --line-2: rgba(255,255,255,.12);
+  --line-3: rgba(255,255,255,.17);
+  --wash:   rgba(255,255,255,.04);
+  --wash-2: rgba(255,255,255,.065);
+  --wash-3: rgba(255,255,255,.095);
+
+  /* accent + semantics */
+  --pick:     #e8b14a;   --pick-rgb: 232, 177, 74;
+  --pick-ink: #14110a;
+  --up:       #3fcf8f;   --up-rgb: 63, 207, 143;
+  --down:     #ff6b63;   --down-rgb: 255, 107, 99;
+  --warn:     #f08c4b;   --warn-rgb: 240, 140, 75;
+  --info:     #6ecbe8;   --info-rgb: 110, 203, 232;
+  --violet:   #b49bff;
+
+  /* elevation: ring + shadow, never blur-only */
+  --shadow-1: 0 0 0 1px rgba(255,255,255,.06);
+  --shadow-2: 0 0 0 1px rgba(255,255,255,.07), 0 8px 24px rgba(0,0,0,.45);
+  --shadow-3: 0 0 0 1px rgba(255,255,255,.09), 0 18px 48px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.04);
+  --focus-ring: 0 0 0 2px var(--bg), 0 0 0 4px rgba(var(--pick-rgb), .55);
+
+  --selection: rgba(var(--pick-rgb), .28);
+
+  /* type */
+  --font-ui: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --text-2xs: 11px; --leading-2xs: 14px;
+  --text-xs:  12px; --leading-xs:  16px;
+  --text-sm:  13px; --leading-sm:  18px;   /* base UI size */
+  --text-md:  14px; --leading-md:  20px;
+  --text-lg:  16px; --leading-lg:  22px;
+  --text-xl:  18px; --leading-xl:  24px;
+  --text-2xl: 20px; --leading-2xl: 26px;
+  --text-3xl: 24px; --leading-3xl: 30px;
+  --text-4xl: 32px; --leading-4xl: 36px;
+
+  /* geometry */
+  --r-xs: 4px; --r-sm: 6px; --r-md: 8px; --r-lg: 12px; --r-xl: 16px; --r-pill: 999px;
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+  --space-5: 20px; --space-6: 24px; --space-8: 32px; --space-10: 40px;
+
+  /* app frame */
+  --sidebar-w: 232px;
+  --topbar-h: 48px;
+  --row-h: 34px;
+  --panel-head-h: 40px;
+
+  /* motion */
+  --ease-out:    cubic-bezier(.22, 1, .36, 1);
+  --ease-spring: cubic-bezier(.24, 1.34, .38, 1);
+  --ease-inout:  cubic-bezier(.65, 0, .2, 1);
+  --dur-1: 120ms; --dur-2: 180ms; --dur-3: 260ms;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+
+  --bg:        #f6f5f2;
+  --surface:   #ffffff;
+  --surface-2: #faf9f7;
+  --surface-3: #f1efeb;
+  --board:     #ffffff;
+  --raised:    #ffffff;
+  --overlay:   #ffffff;
+
+  --ink:   #17181a;   /* 17.8:1 on white */
+  --ink-2: #3c4046;   /* 10.4:1 */
+  --ink-3: #5c626a;   /*  6.2:1 */
+  --ink-4: #6a7178;   /*  4.9:1 on white, 4.5:1 on bg */
+  --ink-5: #9aa0a7;   /*  2.9:1 — placeholder / disabled only */
+  --on-ink:#ffffff;
+
+  --line:   rgba(20,20,22,.08);
+  --line-2: rgba(20,20,22,.13);
+  --line-3: rgba(20,20,22,.19);
+  --wash:   rgba(20,20,22,.035);
+  --wash-2: rgba(20,20,22,.055);
+  --wash-3: rgba(20,20,22,.085);
+
+  --pick:     #96610c;   --pick-rgb: 150, 97, 12;
+  --pick-ink: #ffffff;
+  --up:       #0d8057;   --up-rgb: 13, 128, 87;
+  --down:     #c93a2e;   --down-rgb: 201, 58, 46;
+  --warn:     #a35f0a;   --warn-rgb: 163, 95, 10;
+  --info:     #0c7898;   --info-rgb: 12, 120, 152;
+  --violet:   #6d4fd8;
+
+  --shadow-1: 0 0 0 1px rgba(20,20,22,.06), 0 1px 2px rgba(20,20,22,.04);
+  --shadow-2: 0 0 0 1px rgba(20,20,22,.06), 0 1px 2px rgba(20,20,22,.05), 0 10px 26px rgba(20,20,22,.08);
+  --shadow-3: 0 0 0 1px rgba(20,20,22,.07), 0 2px 6px rgba(20,20,22,.06), 0 18px 44px rgba(20,20,22,.12);
+  --focus-ring: 0 0 0 2px var(--bg), 0 0 0 4px rgba(var(--pick-rgb), .45);
+  --selection: rgba(var(--pick-rgb), .18);
+}

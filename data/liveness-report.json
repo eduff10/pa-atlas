@@ -1,0 +1,44 @@
+{
+ "audited": "2026-12-22T04:26:24Z",
+ "total": 892,
+ "live": 887,
+ "dead": 5,
+ "deadList": [
+  {
+   "id": "usaj_896228600",
+   "title": "Physician Assistant",
+   "employer": "Department of State Headquarters \u00b7 Department of State",
+   "open": "12/11/2026 to 12/21/2026",
+   "url": "https://www.usajobs.gov/job/896228600"
+  },
+  {
+   "id": "usaj_896411100",
+   "title": "Physician Assistant (Emergency Medicine)",
+   "employer": "Veterans Health Administration \u00b7 Department of Veterans Affairs",
+   "open": "12/11/2026 to 12/21/2026",
+   "url": "https://www.usajobs.gov/job/896411100"
+  },
+  {
+   "id": "usaj_895625300",
+   "title": "Physician Assistant (Urology)",
+   "employer": "Veterans Health Administration \u00b7 Department of Veterans Affairs",
+   "open": "12/07/2026 to 12/21/2026",
+   "url": "https://www.usajobs.gov/job/895625300"
+  },
+  {
+   "id": "usaj_896252500",
+   "title": "Physician Assistant- Primary Care",
+   "employer": "Veterans Health Administration \u00b7 Department of Veterans Affairs",
+   "open": "12/10/2026 to 12/21/2026",
+   "url": "https://www.usajobs.gov/job/896252500"
+  },
+  {
+   "id": "usaj_896404400",
+   "title": "Physician Assistant - Geriatrics and Extended Care Service/Community Living Center",
+   "employer": "Veterans Health Administration \u00b7 Department of Veterans Affairs",
+   "open": "12/11/2026 to 12/21/2026",
+   "url": "https://www.usajobs.gov/job/896404400"
+  }
+ ],
+ "method": "HTTP 200 + page text check (HEC: no 'no longer/expired' markers, Apply present); USAJOBS: open-date end >= 2026-12-22"
+}
